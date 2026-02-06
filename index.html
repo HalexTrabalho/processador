@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Processadores Intel - HalexSystem&reg</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0068B5 0%, #004E8A 100%);
+        }
+
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .processor-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-option {
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .quiz-option:hover:not(.disabled) {
+            background-color: #e5e7eb;
+        }
+
+        .quiz-option.selected {
+            background-color: #0068B5;
+            color: white;
+            border-color: #0068B5;
+        }
+
+        .correct {
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+            color: #065f46 !important;
+        }
+
+        .incorrect {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b !important;
+        }
+        
+        /* Simula estado desativado */
+        .disabled {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        header h1 {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="hero-bg text-white py-12 shadow-lg">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Entendendo os Processadores Intel</h1>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto">Do Celeron ao Xeon: Um guia completo para escolher o chip certo para suas necessidades.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 flex-grow">
+        
+        <!-- Intro Section -->
+        <section class="mb-12 text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">A Hierarquia Intel</h2>
+            <p class="text-gray-600 max-w-3xl mx-auto mb-8">
+                A Intel possui uma hierarquia complexa, projetada para atender desde tarefas básicas até simulações avançadas de IA. Entenda a diferença entre cada linha e descubra qual se adapta ao seu perfil.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Celeron -->
+                <div class="card bg-white p-6 rounded-xl shadow-md border-l-4 border-gray-400">
+                    <div class="text-gray-400 processor-icon"><i class="fas fa-microchip"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Intel Celeron</h3>
+                    <p class="text-sm text-gray-500 mb-4">O Básico Essencial</p>
+                    <p class="text-gray-700 text-sm">Focado em baixo custo e tarefas simples como checar e-mails e edição de texto. Foi a porta de entrada para a era digital de muitas famílias.</p>
+                </div>
+
+                <!-- Pentium -->
+                <div class="card bg-white p-6 rounded-xl shadow-md border-l-4 border-yellow-500">
+                    <div class="text-yellow-500 processor-icon"><i class="fas fa-star"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Intel Pentium</h3>
+                    <p class="text-sm text-gray-500 mb-4">O Clássico</p>
+                    <p class="text-gray-700 text-sm">Antigo topo de linha, hoje ocupa o espaço intermediário básico. Símbolo dos anos 2000, ideal para uso doméstico leve.</p>
+                </div>
+
+                <!-- Core Series -->
+                <div class="card bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-600">
+                    <div class="text-blue-600 processor-icon"><i class="fas fa-layer-group"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Família Core</h3>
+                    <p class="text-sm text-gray-500 mb-4">i3, i5, i7 e i9</p>
+                    <p class="text-gray-700 text-sm">A linha mais popular. Do i3 (estudantes) ao i9 (entusiastas), oferece equilíbrio entre desempenho, multitarefa e jogos.</p>
+                </div>
+
+                <!-- Xeon -->
+                <div class="card bg-white p-6 rounded-xl shadow-md border-l-4 border-black">
+                    <div class="text-gray-800 processor-icon"><i class="fas fa-server"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Intel Xeon</h3>
+                    <p class="text-sm text-gray-500 mb-4">Workstations & Servidores</p>
+                    <p class="text-gray-700 text-sm">Projetado para operar 24/7 sem falhas. Possui memória ECC e suporte a múltiplos processadores. Não é para uso doméstico.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Details Section -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2">Detalhes por Categoria</h2>
+            
+            <div class="space-y-8">
+                <!-- Core Breakdown -->
+                <div class="bg-white rounded-lg shadow p-6 md:flex gap-6 items-start">
+                    <div class="md:w-1/3 mb-4 md:mb-0">
+                        <div class="bg-blue-100 text-blue-800 p-4 rounded-lg">
+                            <h4 class="font-bold text-lg mb-2"><i class="fas fa-info-circle mr-2"></i>A Família Core</h4>
+                            <ul class="text-sm space-y-2">
+                                <li><strong>i3:</strong> Entrada. Equilíbrio preço/performance.</li>
+                                <li><strong>i5:</strong> Intermediário. O favorito dos gamers e custo-benefício.</li>
+                                <li><strong>i7:</strong> Alto Desempenho. Edição, engenharia e jogos no máximo.</li>
+                                <li><strong>i9:</strong> Extremo. Sem concessões, para quem quer o melhor.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-xl font-bold mb-3">Core Ultra: O Futuro</h3>
+                        <p class="text-gray-700 mb-3">
+                            Substituindo a nomenclatura antiga em notebooks recentes, o <strong>Core Ultra</strong> introduz um design híbrido e uma <strong>NPU (Unidade de Processamento Neural)</strong> dedicada para Inteligência Artificial.
+                        </p>
+                        <p class="text-gray-700">
+                            Fabricados na litografia <strong>Intel 4 (7nm)</strong>, eles oferecem maior eficiência energética e gráficos integrados Intel Arc, permitindo rodar jogos modernos sem placa dedicada.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz-section" class="bg-gray-800 text-white rounded-2xl p-8 shadow-2xl">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-blue-400"><i class="fas fa-gamepad mr-2"></i>Quiz de Conhecimento</h2>
+                <p class="text-gray-300 mt-2">Teste o que você aprendeu. 10 perguntas aleatórias.</p>
+                <div class="mt-4 text-sm bg-gray-700 inline-block px-4 py-1 rounded-full">
+                    <i class="fas fa-sync-alt mr-2"></i>Atualize a página para novas perguntas
+                </div>
+            </div>
+
+            <form id="quiz-form" class="space-y-6">
+                <div id="questions-container" class="space-y-6">
+                    <!-- Questions will be injected here by JS -->
+                </div>
+
+                <div class="text-center mt-8">
+                    <button type="button" id="btn-calculate" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-8 rounded-lg transform transition hover:scale-105 shadow-lg text-lg">
+                        Calcular Nota
+                    </button>
+                    <div id="result-display" class="hidden mt-6 p-4 bg-gray-700 rounded-lg animate-fade-in">
+                        <h3 class="text-2xl font-bold" id="score-text"></h3>
+                        <p id="feedback-text" class="text-gray-300 mt-2"></p>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; Halex System&reg</p>
+        </div>
+    </footer>
+
+    <script>
+        // Banco de Dados de Perguntas (Total: 25 questões para garantir rotatividade > 40%)
+        const questionBank = [
+            {
+                q: "Qual o principal foco da linha de processadores Celeron?",
+                options: ["Alto desempenho em jogos", "Servidores corporativos", "Baixo custo e tarefas simples", "Inteligência Artificial"],
+                answer: 2
+            },
+            {
+                q: "Por que a Intel criou o Celeron nos anos 90?",
+                options: ["Para competir com a AMD em servidores", "Porque os processadores topo de linha eram muito caros", "Para uso exclusivo em notebooks gamers", "Para substituir o Pentium completamente"],
+                answer: 1
+            },
+            {
+                q: "Qual processador é considerado 'lendário' e sinônimo de PC nos anos 90?",
+                options: ["Core i3", "Xeon", "Pentium", "Atom"],
+                answer: 2
+            },
+            {
+                q: "Qual é o público-alvo principal do Core i3?",
+                options: ["Engenheiros de software", "Servidores de banco de dados", "Estudantes e uso diário equilibrado", "Jogadores profissionais"],
+                answer: 2
+            },
+            {
+                q: "O que é a NPU presente nos processadores Core Ultra?",
+                options: ["Unidade de Processamento Neural para IA", "Nova Placa de Unidade Gráfica", "Núcleo de Performance Ultra", "Não Processa Unidades"],
+                answer: 0
+            },
+            {
+                q: "Qual linha de processadores substituiu os antigos i3, i5 e i7 nos computadores mais recentes?",
+                options: ["Intel Gold", "Core Ultra", "Pentium Silver", "Xeon Scalable"],
+                answer: 1
+            },
+            {
+                q: "Qual a principal característica técnica da memória usada com processadores Xeon?",
+                options: ["RGB", "Alta frequência apenas", "ECC (Correção de Erros)", "Baixa latência para jogos"],
+                answer: 2
+            },
+            {
+                q: "Para quem é recomendado o processador Intel Core i9?",
+                options: ["Uso básico de escritório", "Entusiastas e desempenho extremo", "Servidores de baixo consumo", "Quiosques digitais"],
+                answer: 1
+            },
+            {
+                q: "Qual processador é projetado para rodar 24 horas por dia sem falhas?",
+                options: ["Core i9", "Celeron", "Xeon", "Core i5"],
+                answer: 2
+            },
+            {
+                q: "O Core i5 se tornou popular por oferecer:",
+                options: ["O menor preço do mercado", "Equilíbrio entre desempenho e preço", "O maior número de núcleos sempre", "Consumo zero de energia"],
+                answer: 1
+            },
+            {
+                q: "Em qual litografia são fabricados os processadores Core Ultra?",
+                options: ["14 nanômetros", "Intel 4 (7nm)", "22 nanômetros", "Intel 7 (10nm)"],
+                answer: 1
+            },
+            {
+                q: "Qual era o slogan publicitário famoso da Intel nos anos 90?",
+                options: ["Just Do It", "Intel Inside", "Think Different", "Connecting People"],
+                answer: 1
+            },
+            {
+                q: "O que significa que um processador é 'híbrido' no contexto do Core Ultra?",
+                options: ["Usa gasolina e eletricidade", "Combina núcleos de performance e eficiência", "Mistura AMD e Intel", "Funciona sem placa mãe"],
+                answer: 1
+            },
+            {
+                q: "O Celeron foi muitas vezes ridicularizado por entusiastas devido a:",
+                options: ["Seu alto preço", "Sua lentidão em tarefas pesadas", "Sua cor", "Seu tamanho físico"],
+                answer: 1
+            },
+            {
+                q: "Qual linha de processadores é ideal para edição de vídeos em alta resolução e engenharia?",
+                options: ["Pentium", "Core i3", "Core i7", "Celeron"],
+                answer: 2
+            },
+            {
+                q: "O Intel Xeon é recomendado para uso doméstico?",
+                options: ["Sim, é o melhor custo benefício", "Não, é caro e consome muita energia", "Sim, para rodar jogos leves", "Talvez, se for ganho em sorteio"],
+                answer: 1
+            },
+            {
+                q: "Quando a marca 'Core' (i3, i5, i7) foi lançada originalmente?",
+                options: ["1993", "2000", "2006", "2017"],
+                answer: 2
+            },
+            {
+                q: "O Core i9 foi a resposta da Intel para:",
+                options: ["A falta de chips no mercado", "Concorrência crescente e demanda por performance extrema", "Reduzir o aquecimento global", "Substituir o Celeron"],
+                answer: 1
+            },
+            {
+                q: "Qual processador foi a 'porta de entrada' da era digital para muitas famílias?",
+                options: ["Xeon Platinum", "Core i9", "Celeron", "Core Ultra"],
+                answer: 2
+            },
+            {
+                q: "Os gráficos integrados do Core Ultra pertencem a qual arquitetura?",
+                options: ["Intel HD Graphics", "Intel Arc", "Iris Xe Antigo", "Geforce"],
+                answer: 1
+            },
+            {
+                q: "Qual o papel do Pentium nos dias de hoje?",
+                options: ["Topo de linha", "Intermediário abaixo da linha Core", "Servidor", "IA Avançada"],
+                answer: 1
+            },
+            {
+                q: "O Core i5 é frequentemente associado a qual público na década de 2010?",
+                options: ["Cientistas da NASA", "Criadores de conteúdo e Gamers", "Apenas uso de Word", "Servidores em nuvem"],
+                answer: 1
+            },
+            {
+                q: "O que o Hyper Threading (mencionado no i5) faz?",
+                options: ["Esfria o processador", "Simula mais núcleos lógicos para multitarefa", "Aumenta o tamanho físico do chip", "Diminui o clock para economizar energia"],
+                answer: 1
+            },
+            {
+                q: "Qual destes NÃO é um foco do Intel Xeon?",
+                options: ["Confiabilidade", "Memória ECC", "Portabilidade e Bateria", "Operação contínua"],
+                answer: 2
+            },
+            {
+                q: "Onde o Celeron era comumente encontrado?",
+                options: ["Supercomputadores", "Desktops acessíveis de lojas populares", "Estações espaciais", "Servidores Google"],
+                answer: 1
+            }
+        ];
+
+        // Função para embaralhar array (Fisher-Yates)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Estado do Quiz
+        let selectedQuestions = [];
+
+        // Inicialização
+        function initQuiz() {
+            // Embaralha o banco completo e pega 10
+            // Como é aleatório a cada load, garante a regra de 40% de mudança estatisticamente
+            const shuffledBank = shuffleArray([...questionBank]);
+            selectedQuestions = shuffledBank.slice(0, 10);
+            
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            selectedQuestions.forEach((q, index) => {
+                const questionHTML = `
+                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 shadow-lg" data-question-index="${index}">
+                        <p class="text-lg font-semibold mb-4 text-blue-100">${index + 1}. ${q.q}</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${q.options.map((opt, optIndex) => `
+                                <div class="quiz-option bg-gray-800 border border-gray-600 p-3 rounded-lg hover:bg-gray-700 text-gray-300" 
+                                     onclick="selectOption(${index}, ${optIndex}, this)">
+                                    ${opt}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <input type="hidden" name="q${index}" id="input-q${index}" value="">
+                    </div>
+                `;
+                container.innerHTML += questionHTML;
+            });
+        }
+
+        // Seleção de Opção
+        window.selectOption = function(qIndex, optIndex, element) {
+            // Remove seleção anterior dessa pergunta
+            const parent = element.parentElement;
+            const options = parent.querySelectorAll('.quiz-option');
+            
+            // Verifica se o quiz já foi finalizado (se tiver classe disabled)
+            if(options[0].classList.contains('disabled')) return;
+
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // Adiciona seleção
+            element.classList.add('selected');
+            document.getElementById(`input-q${qIndex}`).value = optIndex;
+        }
+
+        // Calcular Nota
+        document.getElementById('btn-calculate').addEventListener('click', function() {
+            const btn = this;
+            
+            // Desativa botão
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            btn.innerText = 'Calculando...';
+
+            let score = 0;
+            const container = document.getElementById('questions-container');
+            const resultDisplay = document.getElementById('result-display');
+            const scoreText = document.getElementById('score-text');
+            const feedbackText = document.getElementById('feedback-text');
+
+            selectedQuestions.forEach((q, index) => {
+                const input = document.getElementById(`input-q${index}`);
+                const userChoice = parseInt(input.value);
+                const questionDiv = container.children[index];
+                const optionsDivs = questionDiv.querySelectorAll('.quiz-option');
+
+                // Lógica de Correção Visual
+                optionsDivs.forEach((optDiv, optIndex) => {
+                    optDiv.classList.add('disabled'); // Trava opções
+                    
+                    if (optIndex === q.answer) {
+                        optDiv.classList.add('correct'); // Marca a correta (Verde)
+                        // Adiciona ícone de check se quiser
+                        optDiv.innerHTML += ' <i class="fas fa-check float-right mt-1"></i>';
+                    } else if (optIndex === userChoice) {
+                        optDiv.classList.add('incorrect'); // Marca a errada escolhida (Vermelho)
+                        optDiv.innerHTML += ' <i class="fas fa-times float-right mt-1"></i>';
+                    }
+                });
+
+                if (userChoice === q.answer) {
+                    score++;
+                }
+            });
+
+            // Exibir Resultado
+            resultDisplay.classList.remove('hidden');
+            scoreText.innerText = `Sua Nota: ${score}/10`;
+            
+            if(score === 10) {
+                feedbackText.innerText = "Perfeito! Você é um expert em hardware Intel!";
+                scoreText.classList.add('text-green-400');
+            } else if (score >= 7) {
+                feedbackText.innerText = "Muito bom! Você conhece bem os processadores.";
+                scoreText.classList.add('text-blue-400');
+            } else {
+                feedbackText.innerText = "Continue estudando! Revise o conteúdo acima.";
+                scoreText.classList.add('text-yellow-400');
+            }
+
+            btn.innerText = 'Nota Calculada';
+        });
+
+        // Carrega o quiz ao iniciar
+        initQuiz();
+
+    </script>
+</body>
+</html>
