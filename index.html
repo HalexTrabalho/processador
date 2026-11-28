@@ -3,482 +3,1145 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guia de Processadores Intel - HalexSystem&reg</title>
+    <title>Guia Definitivo de Processadores | Decodificando Intel & AMD</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            dark: '#090D16',
+                            card: '#111827',
+                            border: '#1F2937',
+                            neonGreen: '#00F59B',
+                            neonRed: '#FF2A5F',
+                            neonAmber: '#FFB800',
+                            neonBlue: '#00D2FF',
+                            neonPurple: '#B537F2'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
-        
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f3f4f6;
-            color: #1f2937;
-        }
-
-        .hero-bg {
-            background: linear-gradient(135deg, #0068B5 0%, #004E8A 100%);
-        }
-
-        .card {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: #090D16;
+            color: #F3F4F6;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 245, 155, 0.06), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 210, 255, 0.06), transparent 25%),
+                linear-gradient(to right, rgba(31, 41, 55, 0.3) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(31, 41, 55, 0.3) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
         }
         
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        /* Animações suaves para troca de abas */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .processor-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
+        /* Estilização da barra de rolagem horizontal das abas no mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
 
-        .quiz-option {
-            transition: all 0.2s;
-            cursor: pointer;
+        /* Efeito de circuito nos chips */
+        .chip-pin-top, .chip-pin-bottom {
+            background-image: repeating-linear-gradient(90deg, #FBBF24 0px, #FBBF24 6px, transparent 6px, transparent 14px);
         }
-
-        .quiz-option:hover:not(.disabled) {
-            background-color: #e5e7eb;
-        }
-
-        .quiz-option.selected {
-            background-color: #0068B5;
-            color: white;
-            border-color: #0068B5;
-        }
-
-        .correct {
-            background-color: #d1fae5 !important;
-            border-color: #10b981 !important;
-            color: #065f46 !important;
-        }
-
-        .incorrect {
-            background-color: #fee2e2 !important;
-            border-color: #ef4444 !important;
-            color: #991b1b !important;
-        }
-        
-        /* Simula estado desativado */
-        .disabled {
-            pointer-events: none;
-            opacity: 0.8;
-        }
-
-        header h1 {
-            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        .chip-pin-left, .chip-pin-right {
+            background-image: repeating-linear-gradient(0deg, #FBBF24 0px, #FBBF24 6px, transparent 6px, transparent 14px);
         }
     </style>
 </head>
-<body class="flex flex-col min-h-screen">
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyber-neonGreen selection:text-cyber-dark">
 
-    <!-- Header -->
-    <header class="hero-bg text-white py-12 shadow-lg">
-        <div class="container mx-auto px-4 text-center">
-            <h1 class="text-4xl md:text-5xl font-bold mb-4">Entendendo os Processadores Intel</h1>
-            <p class="text-xl opacity-90 max-w-2xl mx-auto">Do Celeron ao Xeon: Um guia completo para escolher o chip certo para suas necessidades.</p>
+    <!-- Cabeçalho Principal -->
+    <header class="pt-6 pb-4 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-gray-800 pb-6">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber-neonAmber/10 border border-cyber-neonAmber/30 text-cyber-neonAmber text-xs font-bold tracking-wider uppercase mb-2">
+                    <span class="w-2 h-2 rounded-full bg-cyber-neonAmber animate-ping"></span>
+                    Guia Definitivo de Compra • Hardware
+                </div>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
+                    ESSE <span class="text-cyber-neonRed">i7</span> PERDE PRA UM <span class="text-cyber-neonGreen">i3</span>
+                </h1>
+                <p class="text-gray-400 mt-1 text-sm sm:text-base max-w-2xl">
+                    Não é defeito. <strong class="text-white">É idade.</strong> Aprenda a decodificar o nome completo de qualquer processador Intel ou AMD em 5 passos antes de gastar seu dinheiro.
+                </p>
+            </div>
+            
+            <!-- Mini Card Resumo da Regra de Ouro -->
+            <div class="bg-gray-900/90 border border-gray-700/80 rounded-2xl p-4 shadow-xl shrink-0">
+                <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">A Regra de Ouro:</p>
+                <div class="flex items-center gap-2 font-mono text-sm">
+                    <span class="px-2.5 py-1 rounded-lg bg-cyber-neonAmber/20 text-cyber-neonAmber font-bold">1º Geração</span>
+                    <span class="text-gray-500">➔</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-cyber-neonBlue/20 text-cyber-neonBlue font-bold">2º Letra/Núcleos</span>
+                    <span class="text-gray-500">➔</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-gray-800 text-gray-300">3º Família</span>
+                </div>
+            </div>
         </div>
+
+        <!-- Barra de Navegação por Abas -->
+        <nav class="mt-6 flex overflow-x-auto no-scrollbar gap-2 pb-2" id="tabs-nav" role="tablist">
+            <button onclick="switchTab('tab-intro')" data-tab="tab-intro" class="tab-btn active shrink-0 px-4 py-3 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 bg-cyber-neonGreen text-cyber-dark shadow-lg shadow-cyber-neonGreen/20">
+                <span>⚡</span> O Mito (i7 vs i3)
+            </button>
+            <button onclick="switchTab('tab-passo1')" data-tab="tab-passo1" class="tab-btn shrink-0 px-4 py-3 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 bg-gray-900 text-gray-300 hover:bg-gray-800 border border-gray-800">
+                <span class="px-1.5 py-0.5 rounded bg-gray-800 text-cyber-neonAmber text-xs">1</span> A Família
+            </button>
+            <button onclick="switchTab('tab-passo2')" data-tab="tab-passo2" class="tab-btn shrink-0 px-4 py-3 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 bg-gray-900 text-gray-300 hover:bg-gray-800 border border-gray-800">
+                <span class="px-1.5 py-0.5 rounded bg-gray-800 text-cyber-neonAmber text-xs">2</span> A Geração
+            </button>
+            <button onclick="switchTab('tab-passo3')" data-tab="tab-passo3" class="tab-btn shrink-0 px-4 py-3 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 bg-gray-900 text-gray-300 hover:bg-gray-800 border border-gray-800">
+                <span class="px-1.5 py-0.5 rounded bg-gray-800 text-cyber-neonAmber text-xs">3</span> Letra Final
+            </button>
+            <button onclick="switchTab('tab-passo4')" data-tab="tab-passo4" class="tab-btn shrink-0 px-4 py-3 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 bg-gray-900 text-gray-300 hover:bg-gray-800 border border-gray-800">
+                <span class="px-1.5 py-0.5 rounded bg-gray-800 text-cyber-neonAmber text-xs">4</span> Núcleos & Cache
+            </button>
+            <button onclick="switchTab('tab-passo5')" data-tab="tab-passo5" class="tab-btn shrink-0 px-4 py-3 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 bg-gray-900 text-gray-300 hover:bg-gray-800 border border-gray-800">
+                <span class="px-1.5 py-0.5 rounded bg-gray-800 text-cyber-neonAmber text-xs">5</span> O Uso Ideal
+            </button>
+            <button onclick="switchTab('tab-simulador')" data-tab="tab-simulador" class="tab-btn shrink-0 px-4 py-3 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 bg-gradient-to-r from-cyber-neonPurple/20 to-cyber-neonBlue/20 text-cyber-neonBlue hover:from-cyber-neonPurple/30 hover:to-cyber-neonBlue/30 border border-cyber-neonBlue/40">
+                <span>🔍</span> Decodificador & Checklist
+            </button>
+        </nav>
     </header>
 
-    <!-- Main Content -->
-    <main class="container mx-auto px-4 py-8 flex-grow">
-        
-        <!-- Intro Section -->
-        <section class="mb-12 text-center">
-            <h2 class="text-3xl font-bold text-gray-800 mb-6">A Hierarquia Intel</h2>
-            <p class="text-gray-600 max-w-3xl mx-auto mb-8">
-                A Intel possui uma hierarquia complexa, projetada para atender desde tarefas básicas até simulações avançadas de IA. Entenda a diferença entre cada linha e descubra qual se adapta ao seu perfil.
-            </p>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                
-                <!-- Celeron -->
-                <div class="card bg-white p-6 rounded-xl shadow-md border-l-4 border-gray-400">
-                    <div class="text-gray-400 processor-icon"><i class="fas fa-microchip"></i></div>
-                    <h3 class="text-xl font-bold mb-2">Intel Celeron</h3>
-                    <p class="text-sm text-gray-500 mb-4">O Básico Essencial</p>
-                    <p class="text-gray-700 text-sm">Focado em baixo custo e tarefas simples como checar e-mails e edição de texto. Foi a porta de entrada para a era digital de muitas famílias.</p>
-                </div>
+    <!-- Conteúdo Principal das Abas -->
+    <main class="flex-grow px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full pb-12">
 
-                <!-- Pentium -->
-                <div class="card bg-white p-6 rounded-xl shadow-md border-l-4 border-yellow-500">
-                    <div class="text-yellow-500 processor-icon"><i class="fas fa-star"></i></div>
-                    <h3 class="text-xl font-bold mb-2">Intel Pentium</h3>
-                    <p class="text-sm text-gray-500 mb-4">O Clássico</p>
-                    <p class="text-gray-700 text-sm">Antigo topo de linha, hoje ocupa o espaço intermediário básico. Símbolo dos anos 2000, ideal para uso doméstico leve.</p>
-                </div>
-
-                <!-- Core Series -->
-                <div class="card bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-600">
-                    <div class="text-blue-600 processor-icon"><i class="fas fa-layer-group"></i></div>
-                    <h3 class="text-xl font-bold mb-2">Família Core</h3>
-                    <p class="text-sm text-gray-500 mb-4">i3, i5, i7 e i9</p>
-                    <p class="text-gray-700 text-sm">A linha mais popular. Do i3 (estudantes) ao i9 (entusiastas), oferece equilíbrio entre desempenho, multitarefa e jogos.</p>
-                </div>
-
-                <!-- Xeon -->
-                <div class="card bg-white p-6 rounded-xl shadow-md border-l-4 border-black">
-                    <div class="text-gray-800 processor-icon"><i class="fas fa-server"></i></div>
-                    <h3 class="text-xl font-bold mb-2">Intel Xeon</h3>
-                    <p class="text-sm text-gray-500 mb-4">Workstations & Servidores</p>
-                    <p class="text-gray-700 text-sm">Projetado para operar 24/7 sem falhas. Possui memória ECC e suporte a múltiplos processadores. Não é para uso doméstico.</p>
-                </div>
-
-                <!-- AMD -->
-                <div class="card bg-white p-6 rounded-xl shadow-md border-l-4 border-gray-400">
-                    <div class="text-gray-400 processor-icon"><i class="fas fa-microchip"></i></div>
-                    <h3 class="text-xl font-bold mb-2">5x86 da AMD e Cyrix</h3>
-                    <p class="text-sm text-gray-500 mb-4">Surgiram como alternativas mais acessíveis</p>
-                    <p class="text-gray-700 text-sm">Alternativas mais acessíveis aos processadores Pentium. Esses processadores permitiam que usuários de computadores 486 mais antigos realizassem um upgrade mantendo a placa-mãe original ou construíssem um novo computador mais barato.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Details Section -->
-        <section class="mb-16">
-            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2">Detalhes por Categoria</h2>
-            
-            <div class="space-y-8">
-                <!-- Core Breakdown -->
-                <div class="bg-white rounded-lg shadow p-6 md:flex gap-6 items-start">
-                    <div class="md:w-1/3 mb-4 md:mb-0">
-                        <div class="bg-blue-100 text-blue-800 p-4 rounded-lg">
-                            <h4 class="font-bold text-lg mb-2"><i class="fas fa-info-circle mr-2"></i>A Família Core</h4>
-                            <ul class="text-sm space-y-2">
-                                <li><strong>i3:</strong> Entrada. Equilíbrio preço/performance.</li>
-                                <li><strong>i5:</strong> Intermediário. O favorito dos gamers e custo-benefício.</li>
-                                <li><strong>i7:</strong> Alto Desempenho. Edição, engenharia e jogos no máximo.</li>
-                                <li><strong>i9:</strong> Extremo. Sem concessões, para quem quer o melhor.</li>
-                            </ul>
+        <!-- ABA 0: INTRODUÇÃO & O DUELO -->
+        <section id="tab-intro" class="tab-content active">
+            <div class="bg-cyber-card border border-gray-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- Texto Explicativo -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-cyber-neonRed/15 text-cyber-neonRed font-bold text-xs uppercase tracking-wider">
+                            A Armadilha do Marketing
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">
+                            "Core i7" é apenas o começo do nome. O segredo vem depois do tracinho!
+                        </h2>
+                        <p class="text-gray-300 leading-relaxed">
+                            Muitas lojas anunciam computadores e notebooks destacando apenas <strong>"SUPER OFERTA: Notebook com Processador Core i7"</strong>, escondendo o restante do código. Quando você olha apenas para a família (i3, i5, i7, i9), corre o sério risco de pagar caro por uma tecnologia ultrapassada.
+                        </p>
+                        <p class="text-gray-300 leading-relaxed">
+                            Um <strong>Core i7-7700</strong> (lançado em 2017) perde feio para um <strong>Core i3-12100</strong> (lançado em 2022). Não é defeito de fabricação: é a evolução da arquitetura ao longo dos anos. O nome do processador funciona como um código secreto que pode ser lido em exatamente <strong>5 passos</strong>.
+                        </p>
+                        
+                        <div class="p-4 rounded-2xl bg-gray-900/90 border border-gray-800">
+                            <h3 class="text-sm font-bold text-cyber-neonAmber uppercase tracking-wider mb-3">Os 5 Passos da Leitura de um Chip:</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                                <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-cyber-neonAmber text-cyber-dark font-black flex items-center justify-center text-xs">1</span> <span>Família (Nível na linha)</span></div>
+                                <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-cyber-neonAmber text-cyber-dark font-black flex items-center justify-center text-xs">2</span> <span>Geração (Ano/Arquitetura)</span></div>
+                                <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-cyber-neonAmber text-cyber-dark font-black flex items-center justify-center text-xs">3</span> <span>Letra Final (Potência/Consumo)</span></div>
+                                <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-cyber-neonAmber text-cyber-dark font-black flex items-center justify-center text-xs">4</span> <span>Núcleos e Memória Cache</span></div>
+                                <div class="flex items-center gap-2 sm:col-span-2"><span class="w-6 h-6 rounded-full bg-cyber-neonAmber text-cyber-dark font-black flex items-center justify-center text-xs">5</span> <span>O Uso Real (Para que você precisa)</span></div>
+                            </div>
                         </div>
                     </div>
-                    <div class="md:w-2/3">
-                        <h3 class="text-xl font-bold mb-3">Core Ultra: O Futuro</h3>
-                        <p class="text-gray-700 mb-3">
-                            Substituindo a nomenclatura antiga em notebooks recentes, o <strong>Core Ultra</strong> introduz um design híbrido e uma <strong>NPU (Unidade de Processamento Neural)</strong> dedicada para Inteligência Artificial.
-                        </p>
-                        <p class="text-gray-700">
-                            Fabricados na litografia <strong>Intel 4 (7nm)</strong>, eles oferecem maior eficiência energética e gráficos integrados Intel Arc, permitindo rodar jogos modernos sem placa dedicada.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Details Section -->
-        <section class="mb-16">
-            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2">Detalhes por Categoria</h2>
-            
-            <div class="space-y-8">
-                <!-- AMD -->
-                <div class="bg-white rounded-lg shadow p-6 md:flex gap-6 items-start">
-                    <div class="md:w-1/3 mb-4 md:mb-0">
-                        <div class="bg-blue-100 text-blue-800 p-4 rounded-lg">
-                            <h4 class="font-bold text-lg mb-2"><i class="fas fa-info-circle mr-2"></i>A Família AMD</h4>
-                            <ul class="text-sm space-y-2">
-                                <li><strong>Contexto e objetivo dos 5x86:</strong> Lançados pela AMD e Cyrix, visavam permitir upgrades em placas-mãe 486 antigas ou oferecer uma opção de computador novo mais acessível em comparação com os processadores de quinta geração (como o Pentium da Intel, o K5 da AMD e o 6x86 da Cyrix).</li>
-                                <li><strong>AMD AM5x86:</strong> Este processador era, na verdade, um 486 com um multiplicador de clock de 4x, funcionando como um "486 DX5". Foi popular no Brasil devido ao seu custo-benefício e permaneceu no mercado até 1999. A AMD utilizou uma nomenclatura "P" (Performance) que comparava seu desempenho ao do Pentium, como o P75 (133 MHz) e o P90 (160 MHz).</li>
-                                <li><strong>Cyrix CX5x86:</strong> Diferente do modelo da AMD, este era uma versão adaptada do processador 6x86 da Cyrix, projetado para funcionar em placas-mãe 486. Lançado em junho de 1995, teve um período curto no mercado devido a um bug no circuito de previsão de desvios, que fazia com que seu desempenho real fosse inferior ao divulgado. Apesar disso, foi comercializado sob as marcas IBM e ST.</li>
-                                <!--<li><strong>i9:</strong> Extremo. Sem concessões, para quem quer o melhor.</li>-->
-                            </ul>
+                    <!-- Comparativo Visual Interativo dos Chips -->
+                    <div class="lg:col-span-6 bg-gray-950/80 border border-gray-800 rounded-2xl p-6">
+                        <div class="text-center mb-6">
+                            <span class="text-xs font-mono uppercase tracking-widest text-gray-400">Duelo Real • Cinebench R23 (Multi-Core)</span>
+                            <h3 class="text-xl font-bold text-white mt-1">Por que o i3 novo humilha o i7 antigo?</h3>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 sm:gap-6 mb-6">
+                            <!-- Chip i7-7700 -->
+                            <div class="relative bg-gray-900 border-2 border-cyber-neonRed/50 rounded-2xl p-4 flex flex-col items-center text-center shadow-lg shadow-cyber-neonRed/10">
+                                <div class="w-full h-1.5 chip-pin-top mb-3 opacity-70"></div>
+                                <div class="bg-gradient-to-br from-gray-200 to-gray-400 text-gray-950 rounded-xl p-3 w-full shadow-inner">
+                                    <div class="text-[10px] font-bold tracking-widest uppercase text-gray-700">INTEL CORE</div>
+                                    <div class="font-mono font-black text-base sm:text-lg">i7-7700</div>
+                                    <div class="text-xs font-mono font-bold text-gray-700">2017 • 7ª Gen</div>
+                                </div>
+                                <div class="w-full h-1.5 chip-pin-bottom mt-3 opacity-70"></div>
+                                <span class="mt-3 px-3 py-1 rounded-lg bg-cyber-neonRed text-white font-black text-xs uppercase tracking-wider transform -rotate-2">
+                                    PERDE (4 Núcleos)
+                                </span>
+                            </div>
+
+                            <!-- Chip i3-12100 -->
+                            <div class="relative bg-gray-900 border-2 border-cyber-neonGreen/60 rounded-2xl p-4 flex flex-col items-center text-center shadow-lg shadow-cyber-neonGreen/15">
+                                <div class="w-full h-1.5 chip-pin-top mb-3"></div>
+                                <div class="bg-gradient-to-br from-gray-100 to-gray-300 text-gray-950 rounded-xl p-3 w-full shadow-inner">
+                                    <div class="text-[10px] font-bold tracking-widest uppercase text-gray-700">INTEL CORE</div>
+                                    <div class="font-mono font-black text-base sm:text-lg">i3-12100</div>
+                                    <div class="text-xs font-mono font-bold text-emerald-800">2022 • 12ª Gen</div>
+                                </div>
+                                <div class="w-full h-1.5 chip-pin-bottom mt-3"></div>
+                                <span class="mt-3 px-3 py-1 rounded-lg bg-cyber-neonGreen text-gray-950 font-black text-xs uppercase tracking-wider transform rotate-2">
+                                    GANHA (4 Núcleos)
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Barras de Pontuação -->
+                        <div class="space-y-4 bg-gray-900 p-4 rounded-xl border border-gray-800">
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1">
+                                    <span class="text-gray-300 font-bold">Core i7-7700 (2017)</span>
+                                    <span class="text-cyber-neonRed font-bold">5.426 pts</span>
+                                </div>
+                                <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+                                    <div class="bg-cyber-neonRed h-3 rounded-full" style="width: 64%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1">
+                                    <span class="text-white font-bold">Core i3-12100 (2022)</span>
+                                    <span class="text-cyber-neonGreen font-bold">8.443 pts (+56% mais rápido!)</span>
+                                </div>
+                                <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+                                    <div class="bg-cyber-neonGreen h-3 rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gray-400 pt-1">
+                                💡 <strong>Mesma quantidade de núcleos (4 núcleos)</strong>, mas cada núcleo do i3 de 12ª geração processa muito mais instruções por ciclo que o i7 de 7ª geração.
+                            </p>
                         </div>
                     </div>
-                    <div class="md:w-2/3">
-                        <h3 class="text-xl font-bold mb-3">Curiosidade Histórica: NexGen Nx586</h3>
-                        <p class="text-gray-700 mb-3">
-                            É um processador completamente diferente, o Nx586 da NexGen, que era um concorrente direto do Pentium, lançado em 1994.
-                        </p>
-                        <p class="text-gray-700">
-                            A NexGen foi comprada pela AMD em janeiro de 1996 e o sucessor do Nx586, o Nx686, foi rebatizado como AMD K6, um processador de grande sucesso que não derivou do K5 da AMD, mas sim do projeto da NexGen.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Quiz Section -->
-        <section id="quiz-section" class="bg-gray-800 text-white rounded-2xl p-8 shadow-2xl">
-            <div class="text-center mb-8">
-                <h2 class="text-3xl font-bold text-blue-400"><i class="fas fa-gamepad mr-2"></i>Quiz de Conhecimento</h2>
-                <p class="text-gray-300 mt-2">Teste o que você aprendeu. 10 perguntas aleatórias.</p>
-                <div class="mt-4 text-sm bg-gray-700 inline-block px-4 py-1 rounded-full">
-                    <i class="fas fa-sync-alt mr-2"></i>Atualize a página para novas perguntas
-                </div>
-            </div>
-
-            <form id="quiz-form" class="space-y-6">
-                <div id="questions-container" class="space-y-6">
-                    <!-- Questions will be injected here by JS -->
                 </div>
 
-                <div class="text-center mt-8">
-                    <button type="button" id="btn-calculate" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-8 rounded-lg transform transition hover:scale-105 shadow-lg text-lg">
-                        Calcular Nota
+                <!-- Botão Próxima Aba -->
+                <div class="mt-8 pt-6 border-t border-gray-800 flex justify-end">
+                    <button onclick="switchTab('tab-passo1')" class="px-6 py-3 rounded-xl bg-cyber-neonGreen text-cyber-dark font-bold text-sm hover:brightness-110 transition flex items-center gap-2">
+                        Avançar para Passo 1: A Família <span>→</span>
                     </button>
-                    <div id="result-display" class="hidden mt-6 p-4 bg-gray-700 rounded-lg animate-fade-in">
-                        <h3 class="text-2xl font-bold" id="score-text"></h3>
-                        <p id="feedback-text" class="text-gray-300 mt-2"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 1: PASSO 1 - A FAMÍLIA -->
+        <section id="tab-passo1" class="tab-content">
+            <div class="bg-cyber-card border border-gray-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="px-3 py-1 rounded-lg bg-cyber-neonAmber text-cyber-dark font-black text-xs uppercase">Passo 1 de 5</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white">A Família do Processador</h2>
+                </div>
+
+                <p class="text-gray-300 text-base leading-relaxed max-w-3xl mb-8">
+                    Tanto na <strong>Intel</strong> (Core i3, i5, i7, i9) quanto na <strong>AMD</strong> (Ryzen 3, Ryzen 5, Ryzen 7, Ryzen 9), a família serve exclusivamente para indicar a <strong>hierarquia e o posicionamento do chip dentro daquela mesma geração</strong>. Ela separa os modelos de entrada dos modelos entusiastas do mesmo ano.
+                </p>
+
+                <!-- Escada Visual das Famílias -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-end">
+                    <div class="bg-gray-950/70 border border-gray-800 rounded-2xl p-6">
+                        <div class="text-center mb-6">
+                            <span class="px-3 py-1 rounded-full bg-cyber-neonAmber/10 border border-cyber-neonAmber/30 text-cyber-neonAmber text-xs font-bold uppercase">
+                                Hierarquia Dentro da Mesma Geração
+                            </span>
+                        </div>
+                        
+                        <div class="grid grid-cols-4 gap-3 items-end h-64 pt-8 px-2">
+                            <!-- Coluna 3 -->
+                            <div class="flex flex-col items-center">
+                                <span class="text-[11px] font-bold text-gray-400 uppercase mb-2">Básico</span>
+                                <div class="w-full h-24 bg-gradient-to-t from-gray-700 to-gray-500 rounded-t-xl flex flex-col items-center justify-center p-2 text-center shadow-lg">
+                                    <span class="font-black text-xl sm:text-2xl text-white">i3</span>
+                                    <span class="text-[10px] font-mono text-gray-200 mt-1">RYZEN 3</span>
+                                </div>
+                            </div>
+                            <!-- Coluna 5 -->
+                            <div class="flex flex-col items-center">
+                                <span class="text-[11px] font-bold text-cyber-neonBlue uppercase mb-2">Intermediário</span>
+                                <div class="w-full h-32 bg-gradient-to-t from-sky-800 to-sky-500 rounded-t-xl flex flex-col items-center justify-center p-2 text-center shadow-lg">
+                                    <span class="font-black text-xl sm:text-2xl text-white">i5</span>
+                                    <span class="text-[10px] font-mono text-sky-100 mt-1">RYZEN 5</span>
+                                </div>
+                            </div>
+                            <!-- Coluna 7 -->
+                            <div class="flex flex-col items-center">
+                                <span class="text-[11px] font-bold text-cyber-neonPurple uppercase mb-2">Avançado</span>
+                                <div class="w-full h-44 bg-gradient-to-t from-purple-800 to-purple-500 rounded-t-xl flex flex-col items-center justify-center p-2 text-center shadow-lg">
+                                    <span class="font-black text-xl sm:text-2xl text-white">i7</span>
+                                    <span class="text-[10px] font-mono text-purple-100 mt-1">RYZEN 7</span>
+                                </div>
+                            </div>
+                            <!-- Coluna 9 -->
+                            <div class="flex flex-col items-center">
+                                <span class="text-[11px] font-bold text-cyber-neonAmber uppercase mb-2">Topo</span>
+                                <div class="w-full h-56 bg-gradient-to-t from-amber-700 to-amber-400 rounded-t-xl flex flex-col items-center justify-center p-2 text-center shadow-lg">
+                                    <span class="font-black text-xl sm:text-2xl text-gray-950">i9</span>
+                                    <span class="text-[10px] font-mono font-bold text-gray-900 mt-1">RYZEN 9</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Por que cruzar gerações dá errado -->
+                    <div class="space-y-4">
+                        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-5">
+                            <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                                <span class="text-cyber-neonRed">⚠️</span> O Erro Clássico de Comparação
+                            </h3>
+                            <p class="text-sm text-gray-300 leading-relaxed mb-4">
+                                A escada ao lado só vale quando você compara chips do <strong>mesmo ano</strong>. A cada nova geração, toda a escada sobe de patamar tecnológico. Por isso, o degrau mais baixo de uma geração nova (<strong>i3 novo</strong>) ultrapassa facilmente o degrau alto de uma geração antiga (<strong>i7 antigo</strong>).
+                            </p>
+                            
+                            <!-- Gráfico Comparativo de Gerações -->
+                            <div class="bg-gray-950 p-4 rounded-xl border border-gray-800 relative">
+                                <div class="flex justify-between text-xs font-bold mb-3">
+                                    <span class="text-gray-400">GERAÇÃO ANTIGA</span>
+                                    <span class="text-cyber-neonGreen">GERAÇÃO NOVA</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-6 items-end h-36 relative">
+                                    <!-- Linha de referência -->
+                                    <div class="absolute inset-x-0 bottom-20 border-t-2 border-dashed border-cyber-neonRed/70 z-10 flex justify-center">
+                                        <span class="bg-gray-950 px-2 -mt-2.5 text-[10px] font-mono font-bold text-cyber-neonRed">i7 ANTIGO &lt; i3 NOVO</span>
+                                    </div>
+                                    
+                                    <!-- Antiga -->
+                                    <div class="flex items-end gap-1.5 h-full">
+                                        <div class="w-1/4 h-10 bg-gray-700 rounded-t text-[10px] flex items-center justify-center font-bold">i3</div>
+                                        <div class="w-1/4 h-14 bg-gray-700 rounded-t text-[10px] flex items-center justify-center font-bold">i5</div>
+                                        <div class="w-1/4 h-18 bg-cyber-neonRed rounded-t text-[10px] flex items-center justify-center font-black text-white">i7</div>
+                                        <div class="w-1/4 h-22 bg-gray-700 rounded-t text-[10px] flex items-center justify-center font-bold">i9</div>
+                                    </div>
+                                    
+                                    <!-- Nova -->
+                                    <div class="flex items-end gap-1.5 h-full">
+                                        <div class="w-1/4 h-24 bg-cyber-neonGreen rounded-t text-[10px] flex items-center justify-center font-black text-gray-950">i3</div>
+                                        <div class="w-1/4 h-28 bg-gray-600 rounded-t text-[10px] flex items-center justify-center font-bold">i5</div>
+                                        <div class="w-1/4 h-32 bg-gray-600 rounded-t text-[10px] flex items-center justify-center font-bold">i7</div>
+                                        <div class="w-1/4 h-36 bg-gray-600 rounded-t text-[10px] flex items-center justify-center font-bold">i9</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-cyber-neonBlue/10 border border-cyber-neonBlue/30 rounded-2xl p-4">
+                            <p class="text-sm text-gray-200">
+                                <strong>Resumo do Passo 1:</strong> Nunca pergunte "esse notebook é i5 ou i7?". Pergunte sempre: <em>"Qual é a geração e o modelo exato desse i5 ou i7?"</em>
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </form>
+
+                <!-- Navegação entre Passos -->
+                <div class="mt-8 pt-6 border-t border-gray-800 flex justify-between">
+                    <button onclick="switchTab('tab-intro')" class="px-5 py-2.5 rounded-xl bg-gray-800 text-gray-300 font-bold text-sm hover:bg-gray-700 transition">
+                        ← Anterior
+                    </button>
+                    <button onclick="switchTab('tab-passo2')" class="px-6 py-3 rounded-xl bg-cyber-neonGreen text-cyber-dark font-bold text-sm hover:brightness-110 transition">
+                        Passo 2: A Geração →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 2: PASSO 2 - A GERAÇÃO -->
+        <section id="tab-passo2" class="tab-content">
+            <div class="bg-cyber-card border border-gray-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="px-3 py-1 rounded-lg bg-cyber-neonAmber text-cyber-dark font-black text-xs uppercase">Passo 2 de 5</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white">A Geração (O que vem após o traço)</h2>
+                </div>
+
+                <p class="text-gray-300 text-base leading-relaxed max-w-3xl mb-8">
+                    A geração diz a idade da tecnologia do processador. Na regra geral, é o <strong>número logo depois do tracinho</strong>. Primeiro você olha a geração; só depois olha a família.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Card 1: Padrão Intel -->
+                    <div class="bg-gray-900 border border-gray-800 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-1 rounded bg-sky-500/20 text-sky-400 font-bold text-xs uppercase mb-3">
+                                Padrão Intel Core
+                            </span>
+                            <h3 class="text-lg font-bold text-white mb-2">Os primeiros dígitos após o hífen</h3>
+                            <p class="text-sm text-gray-400 mb-4">
+                                Se o número tem 4 dígitos, o primeiro indica a geração. Se tem 5 dígitos, os dois primeiros indicam a geração.
+                            </p>
+                            
+                            <div class="space-y-3 font-mono">
+                                <div class="p-3 rounded-xl bg-gray-950 border border-gray-800">
+                                    <div class="text-lg font-bold text-white">i7-<span class="text-cyber-neonRed underline decoration-2">7</span>700</div>
+                                    <div class="text-xs text-gray-400 mt-1">➔ <strong class="text-cyber-neonRed">7ª Geração</strong> (Lançado em 2017)</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-gray-950 border border-gray-800">
+                                    <div class="text-lg font-bold text-white">i3-<span class="text-cyber-neonGreen underline decoration-2">12</span>100</div>
+                                    <div class="text-xs text-gray-400 mt-1">➔ <strong class="text-cyber-neonGreen">12ª Geração</strong> (Lançado em 2022)</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-800 text-xs text-gray-400">
+                            Regra: <strong>1º Geração</strong> ➔ <strong>2º Família</strong>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Pegadinha AMD Ryzen 7000 Mobile -->
+                    <div class="bg-gray-900 border-2 border-cyber-neonRed/40 rounded-2xl p-5 flex flex-col justify-between relative">
+                        <div>
+                            <span class="inline-block px-2.5 py-1 rounded bg-cyber-neonRed/20 text-cyber-neonRed font-bold text-xs uppercase mb-3">
+                                🚨 Cuidado: Notebook AMD
+                            </span>
+                            <h3 class="text-lg font-bold text-white mb-2">A Pegadinha da Série 7000</h3>
+                            <p class="text-sm text-gray-300 mb-4">
+                                Nos notebooks AMD Ryzen da série 7000, o primeiro número (7) indica apenas o ano de lançamento do modelo (2023), mas <strong>quem entrega a verdadeira idade da arquitetura do núcleo é o 3º número!</strong>
+                            </p>
+
+                            <div class="p-4 rounded-xl bg-gray-950 border border-gray-800 text-center">
+                                <div class="text-xs text-gray-400 mb-1">AMD RYZEN 5</div>
+                                <div class="font-mono text-2xl font-black tracking-wider flex justify-center gap-1">
+                                    <span class="px-2 py-1 rounded bg-gray-800 text-gray-300">7</span>
+                                    <span class="px-2 py-1 rounded bg-gray-800 text-gray-300">5</span>
+                                    <span class="px-2 py-1 rounded bg-cyber-neonRed text-white ring-2 ring-cyber-neonRed/50">2</span>
+                                    <span class="px-2 py-1 rounded bg-gray-800 text-gray-300">0U</span>
+                                </div>
+                                <div class="mt-3 text-xs text-cyber-neonRed font-bold">
+                                    "2" = Arquitetura Zen 2 (Núcleo de 2019!)
+                                </div>
+                                <p class="text-[11px] text-gray-400 mt-1">
+                                    Parece um chip super novo por começar com "7", mas usa tecnologia antiga de 2019 por dentro!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Nova Nomenclatura Intel Core Ultra -->
+                    <div class="bg-gray-900 border border-gray-800 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-1 rounded bg-cyber-neonPurple/20 text-cyber-neonPurple font-bold text-xs uppercase mb-3">
+                                Intel Mais Novos
+                            </span>
+                            <h3 class="text-lg font-bold text-white mb-2">O "i" sumiu: Virou Core Ultra</h3>
+                            <p class="text-sm text-gray-300 mb-4">
+                                Nos processadores Intel mais recentes focados em Inteligência Artificial e eficiência, a marca aposentou a letra "i" (i5, i7, i9) e adotou o nome <strong>Core Ultra</strong>.
+                            </p>
+
+                            <div class="bg-gray-950 p-4 rounded-xl border border-gray-800 text-center">
+                                <div class="text-xs font-bold text-gray-500 line-through mb-1">CORE i5 / i7 / i9</div>
+                                <div class="text-lg font-black text-cyber-neonAmber tracking-wide mb-3">CORE ULTRA</div>
+                                <div class="grid grid-cols-3 gap-2 font-mono font-black text-lg">
+                                    <div class="bg-gray-800 py-2 rounded-lg text-white">5</div>
+                                    <div class="bg-gray-800 py-2 rounded-lg text-white">7</div>
+                                    <div class="bg-gray-800 py-2 rounded-lg text-white">9</div>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-3">
+                                    Exemplo: <em>Core Ultra 7 155H</em>. A lógica continua exatamente a mesma: família (5, 7, 9) + geração e sufixo depois do espaço.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navegação entre Passos -->
+                <div class="mt-8 pt-6 border-t border-gray-800 flex justify-between">
+                    <button onclick="switchTab('tab-passo1')" class="px-5 py-2.5 rounded-xl bg-gray-800 text-gray-300 font-bold text-sm hover:bg-gray-700 transition">
+                        ← Passo 1: Família
+                    </button>
+                    <button onclick="switchTab('tab-passo3')" class="px-6 py-3 rounded-xl bg-cyber-neonGreen text-cyber-dark font-bold text-sm hover:brightness-110 transition">
+                        Passo 3: Letra Final →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 3: PASSO 3 - A LETRA FINAL -->
+        <section id="tab-passo3" class="tab-content">
+            <div class="bg-cyber-card border border-gray-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-lg bg-cyber-neonAmber text-cyber-dark font-black text-xs uppercase">Passo 3 de 5</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white">A Letra no Final (Sufixo)</h2>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-cyber-neonRed/20 border border-cyber-neonRed/40 text-cyber-neonRed text-xs font-black uppercase">
+                        💸 É aqui que mais gente perde dinheiro!
+                    </span>
+                </div>
+
+                <p class="text-gray-300 text-base leading-relaxed max-w-3xl mb-8">
+                    A letra (ou conjunto de letras) no final do código define o <strong>limite de energia (TDP), o foco de desempenho e se o chip tem vídeo integrado</strong>. Ignorar essa letra pode fazer você comprar um notebook fraco para trabalho pesado ou um PC de mesa que sequer dá imagem na tela.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Coluna 1: Notebooks -->
+                    <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-xl">💻</span>
+                            <h3 class="text-xl font-black text-white">No Notebook (U vs H)</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                            <!-- Letra U -->
+                            <div class="bg-gray-950 border border-amber-500/30 rounded-xl p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-3xl font-black font-mono text-cyber-neonAmber">U</span>
+                                    <span class="px-2 py-0.5 rounded bg-amber-500/10 text-cyber-neonAmber font-mono text-xs font-bold">15 W</span>
+                                </div>
+                                <h4 class="font-bold text-white text-sm">Economia de Bateria</h4>
+                                <p class="text-xs text-gray-400 mt-1">
+                                    Feito para notebooks finos, leves e tarefas cotidianas. Consome pouca energia para a bateria durar mais, mas reduz a velocidade em tarefas longas.
+                                </p>
+                            </div>
+
+                            <!-- Letra H -->
+                            <div class="bg-gray-950 border border-emerald-500/40 rounded-xl p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-3xl font-black font-mono text-cyber-neonGreen">H</span>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-cyber-neonGreen font-mono text-xs font-bold">45 W</span>
+                                </div>
+                                <h4 class="font-bold text-white text-sm">Alto Desempenho</h4>
+                                <p class="text-xs text-gray-400 mt-1">
+                                    Consome 3x mais energia (45W) para entregar potência máxima contínua. Ideal para jogos, renderização, edição e programação pesada.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Exemplo prático do vídeo -->
+                        <div class="bg-gradient-to-r from-gray-950 to-emerald-950/30 border border-emerald-500/30 rounded-xl p-4">
+                            <div class="text-xs font-bold text-cyber-neonGreen uppercase tracking-wider mb-1">Em Tarefa Pesada:</div>
+                            <p class="text-sm text-gray-200">
+                                Um <strong class="font-mono text-cyber-neonGreen">Core i5-13420H</strong> (45W) <strong>GANHA</strong> de um <strong class="font-mono text-cyber-neonAmber">Core i7-1355U</strong> (15W)! Mesmo sendo "i5", o final H entrega muito mais fôlego sustentado.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Coluna 2: Computador de Mesa (Desktop) -->
+                    <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-xl">🖥️</span>
+                            <h3 class="text-xl font-black text-white">No Computador de Mesa (Desktop)</h3>
+                        </div>
+
+                        <div class="space-y-3">
+                            <!-- Letra F -->
+                            <div class="flex items-start gap-3 bg-gray-950 border border-gray-800 rounded-xl p-3.5">
+                                <span class="w-10 h-10 rounded-lg bg-cyber-neonRed/20 text-cyber-neonRed font-mono font-black text-xl flex items-center justify-center shrink-0">F</span>
+                                <div>
+                                    <h4 class="font-bold text-white text-sm">Sem Vídeo Integrado (Intel)</h4>
+                                    <p class="text-xs text-gray-400 mt-0.5">
+                                        Não possui chip gráfico embutido. <strong>Se você não comprar uma placa de vídeo dedicada à parte, a tela nem liga!</strong> Costuma ser mais barato por isso.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Letra K -->
+                            <div class="flex items-start gap-3 bg-gray-950 border border-gray-800 rounded-xl p-3.5">
+                                <span class="w-10 h-10 rounded-lg bg-cyber-neonAmber/20 text-cyber-neonAmber font-mono font-black text-xl flex items-center justify-center shrink-0">K</span>
+                                <div>
+                                    <h4 class="font-bold text-white text-sm">Liberado para Overclock (Intel)</h4>
+                                    <p class="text-xs text-gray-400 mt-0.5">
+                                        Permite aumentar a frequência além do padrão de fábrica e tem clocks mais altos. <strong>Atenção: vem sem cooler na caixa</strong> (você precisa comprar um bom sistema de refrigeração).
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Letra T -->
+                            <div class="flex items-start gap-3 bg-gray-950 border border-gray-800 rounded-xl p-3.5">
+                                <span class="w-10 h-10 rounded-lg bg-cyber-neonBlue/20 text-cyber-neonBlue font-mono font-black text-xl flex items-center justify-center shrink-0">T</span>
+                                <div>
+                                    <h4 class="font-bold text-white text-sm">Baixo Consumo (Intel)</h4>
+                                    <p class="text-xs text-gray-400 mt-0.5">
+                                        Versão capada em energia para PCs compactos e corporativos. <strong>É mais lenta</strong> que a versão normal sem letra.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Letra G -->
+                            <div class="flex items-start gap-3 bg-gray-950 border border-gray-800 rounded-xl p-3.5">
+                                <span class="w-10 h-10 rounded-lg bg-cyber-neonGreen/20 text-cyber-neonGreen font-mono font-black text-xl flex items-center justify-center shrink-0">G</span>
+                                <div>
+                                    <h4 class="font-bold text-white text-sm">Com Vídeo Integrado (AMD Ryzen)</h4>
+                                    <p class="text-xs text-gray-400 mt-0.5">
+                                        Nos Ryzen de mesa (séries 4000/5000), a letra <strong>G</strong> indica que o processador tem gráficos integrados potentes (dispensa placa de vídeo dedicada para uso básico e jogos leves).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navegação entre Passos -->
+                <div class="mt-8 pt-6 border-t border-gray-800 flex justify-between">
+                    <button onclick="switchTab('tab-passo2')" class="px-5 py-2.5 rounded-xl bg-gray-800 text-gray-300 font-bold text-sm hover:bg-gray-700 transition">
+                        ← Passo 2: Geração
+                    </button>
+                    <button onclick="switchTab('tab-passo4')" class="px-6 py-3 rounded-xl bg-cyber-neonGreen text-cyber-dark font-bold text-sm hover:brightness-110 transition">
+                        Passo 4: Núcleos & Cache →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 4: PASSO 4 - O QUE O NOME NÃO MOSTRA (NÚCLEOS E CACHE) -->
+        <section id="tab-passo4" class="tab-content">
+            <div class="bg-cyber-card border border-gray-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="px-3 py-1 rounded-lg bg-cyber-neonAmber text-cyber-dark font-black text-xs uppercase">Passo 4 de 5</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white">O Que o Nome Não Mostra: Núcleos e Cache</h2>
+                </div>
+
+                <p class="text-gray-300 text-base leading-relaxed max-w-3xl mb-8">
+                    Mesmo lendo o nome inteiro, existem duas especificações técnicas fundamentais que você precisa conferir na ficha do produto: a <strong>divisão dos núcleos</strong> e o <strong>tamanho da memória cache</strong>.
+                </p>
+
+                <!-- Bloco 1: Núcleos P e E -->
+                <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 mb-8">
+                    <h3 class="text-xl font-black text-white mb-2">1. Arquitetura Híbrida Intel: Núcleos P vs Núcleos E</h3>
+                    <p class="text-sm text-gray-300 mb-6">
+                        Nos processadores Intel atuais (a partir da 12ª geração), existem dois tipos de núcleos dentro do mesmo chip:
+                        <strong class="text-cyber-neonAmber">Núcleos P (Performance/Desempenho)</strong> para trabalho pesado, e <strong class="text-gray-300">Núcleos E (Efficiency/Eficiência)</strong>, que são menores e cuidam de tarefas em segundo plano.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Card i7-1355U -->
+                        <div class="bg-gray-950 border border-gray-800 rounded-xl p-5">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="font-mono font-bold text-white text-lg">i7-1355U</span>
+                                <span class="px-2.5 py-1 rounded bg-gray-800 text-xs font-bold text-gray-300">Anuncia 10 Núcleos</span>
+                            </div>
+                            <!-- Representação visual dos núcleos -->
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="w-10 h-10 rounded-lg bg-cyber-neonAmber text-gray-950 font-black flex items-center justify-center text-sm shadow">P</span>
+                                <span class="w-10 h-10 rounded-lg bg-cyber-neonAmber text-gray-950 font-black flex items-center justify-center text-sm shadow">P</span>
+                                <span class="w-7 h-7 rounded bg-gray-700 text-gray-300 font-bold flex items-center justify-center text-xs self-center">E</span>
+                                <span class="w-7 h-7 rounded bg-gray-700 text-gray-300 font-bold flex items-center justify-center text-xs self-center">E</span>
+                                <span class="w-7 h-7 rounded bg-gray-700 text-gray-300 font-bold flex items-center justify-center text-xs self-center">E</span>
+                                <span class="w-7 h-7 rounded bg-gray-700 text-gray-300 font-bold flex items-center justify-center text-xs self-center">E</span>
+                                <span class="w-7 h-7 rounded bg-gray-700 text-gray-300 font-bold flex items-center justify-center text-xs self-center">E</span>
+                                <span class="w-7 h-7 rounded bg-gray-700 text-gray-300 font-bold flex items-center justify-center text-xs self-center">E</span>
+                                <span class="w-7 h-7 rounded bg-gray-700 text-gray-300 font-bold flex items-center justify-center text-xs self-center">E</span>
+                                <span class="w-7 h-7 rounded bg-gray-700 text-gray-300 font-bold flex items-center justify-center text-xs self-center">E</span>
+                            </div>
+                            <div class="text-xs font-bold text-cyber-neonRed uppercase">
+                                Só 2 são de Desempenho (2P + 8E)
+                            </div>
+                        </div>
+
+                        <!-- Card i5-13420H -->
+                        <div class="bg-gray-950 border border-emerald-500/30 rounded-xl p-5">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="font-mono font-bold text-white text-lg">i5-13420H</span>
+                                <span class="px-2.5 py-1 rounded bg-gray-800 text-xs font-bold text-gray-300">Anuncia 8 Núcleos</span>
+                            </div>
+                            <!-- Representação visual dos núcleos -->
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="w-10 h-10 rounded-lg bg-cyber-neonAmber text-gray-950 font-black flex items-center justify-center text-sm shadow">P</span>
+                                <span class="w-10 h-10 rounded-lg bg-cyber-neonAmber text-gray-950 font-black flex items-center justify-center text-sm shadow">P</span>
+                                <span class="w-10 h-10 rounded-lg bg-cyber-neonAmber text-gray-950 font-black flex items-center justify-center text-sm shadow">P</span>
+                                <span class="w-10 h-10 rounded-lg bg-cyber-neonAmber text-gray-950 font-black flex items-center justify-center text-sm shadow">P</span>
+                                <span class="w-7 h-7 rounded bg-gray-700 text-gray-300 font-bold flex items-center justify-center text-xs self-center">E</span>
+                                <span class="w-7 h-7 rounded bg-gray-700 text-gray-300 font-bold flex items-center justify-center text-xs self-center">E</span>
+                                <span class="w-7 h-7 rounded bg-gray-700 text-gray-300 font-bold flex items-center justify-center text-xs self-center">E</span>
+                                <span class="w-7 h-7 rounded bg-gray-700 text-gray-300 font-bold flex items-center justify-center text-xs self-center">E</span>
+                            </div>
+                            <div class="text-xs font-bold text-cyber-neonGreen uppercase">
+                                Tem o DOBRO de Desempenho (4P + 4E)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bloco 2: Memória Cache -->
+                <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="text-xl font-black text-white">2. Memória Cache (O Segredo dos Jogos)</h3>
+                        <span class="px-3 py-1 rounded-full bg-cyber-neonAmber/15 text-cyber-neonAmber text-xs font-bold uppercase">
+                            🎮 Em jogo, isso pesa demais!
+                        </span>
+                    </div>
+                    <p class="text-sm text-gray-300 mb-6">
+                        O <strong>Cache</strong> é uma memória ultrarrápida localizada dentro do próprio processador. Quanto maior o cache, menos o chip precisa ficar esperando dados virem da memória RAM. Nos jogos modernos, um cache grande faz o FPS disparar.
+                    </p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Exemplo Ryzen 5 5500 vs 5600 -->
+                        <div class="bg-gray-950 border border-gray-800 rounded-xl p-5">
+                            <h4 class="text-sm font-bold text-gray-300 uppercase mb-4">Mesmos 6 Núcleos, Cache Diferente:</h4>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1">
+                                        <span class="text-white font-bold">Ryzen 5 5500 (6 Núcleos)</span>
+                                        <span class="text-cyber-neonRed font-bold">16 MB Cache</span>
+                                    </div>
+                                    <div class="w-full bg-gray-800 rounded-full h-3">
+                                        <div class="bg-cyber-neonRed h-3 rounded-full" style="width: 50%"></div>
+                                    </div>
+                                    <span class="text-[11px] text-gray-400">Metade do cache ➔ Fica para trás em jogos.</span>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1">
+                                        <span class="text-white font-bold">Ryzen 5 5600 (6 Núcleos)</span>
+                                        <span class="text-cyber-neonGreen font-bold">32 MB Cache</span>
+                                    </div>
+                                    <div class="w-full bg-gray-800 rounded-full h-3">
+                                        <div class="bg-cyber-neonGreen h-3 rounded-full" style="width: 100%"></div>
+                                    </div>
+                                    <span class="text-[11px] text-cyber-neonGreen">O dobro de cache ➔ Muito superior em games.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Exemplo Ryzen X3D -->
+                        <div class="bg-gradient-to-br from-gray-950 to-amber-950/20 border border-cyber-neonAmber/40 rounded-xl p-5">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="text-sm font-bold text-cyber-neonAmber uppercase">👑 Ryzen de Final X3D (Rei dos Jogos)</h4>
+                                <span class="px-2 py-0.5 rounded bg-cyber-neonAmber text-gray-950 font-black text-xs">3x CACHE</span>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1">
+                                        <span class="text-gray-300">Ryzen 7 7700X</span>
+                                        <span class="text-gray-300 font-bold">32 MB Cache</span>
+                                    </div>
+                                    <div class="w-full bg-gray-800 rounded-full h-3">
+                                        <div class="bg-gray-500 h-3 rounded-full" style="width: 33.3%"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1">
+                                        <span class="text-white font-bold">Ryzen 7 7800X3D</span>
+                                        <span class="text-cyber-neonAmber font-black">96 MB Cache (3x mais!)</span>
+                                    </div>
+                                    <div class="w-full bg-gray-800 rounded-full h-3">
+                                        <div class="bg-cyber-neonAmber h-3 rounded-full" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gray-300 mt-3">
+                                A tecnologia 3D V-Cache empilha memória extra sobre o chip, tornando a linha <strong>X3D</strong> imbatível para jogos competitivos e pesados.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navegação entre Passos -->
+                <div class="mt-8 pt-6 border-t border-gray-800 flex justify-between">
+                    <button onclick="switchTab('tab-passo3')" class="px-5 py-2.5 rounded-xl bg-gray-800 text-gray-300 font-bold text-sm hover:bg-gray-700 transition">
+                        ← Passo 3: Letra Final
+                    </button>
+                    <button onclick="switchTab('tab-passo5')" class="px-6 py-3 rounded-xl bg-cyber-neonGreen text-cyber-dark font-bold text-sm hover:brightness-110 transition">
+                        Passo 5: O Uso Ideal →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 5: PASSO 5 - O USO IDEAL -->
+        <section id="tab-passo5" class="tab-content">
+            <div class="bg-cyber-card border border-gray-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="px-3 py-1 rounded-lg bg-cyber-neonAmber text-cyber-dark font-black text-xs uppercase">Passo 5 de 5</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white">O Uso: Onde Colocar Seu Dinheiro</h2>
+                </div>
+
+                <p class="text-gray-300 text-base leading-relaxed max-w-3xl mb-8">
+                    Comprar o processador mais caro sem necessidade é jogar dinheiro fora. Escolha o chip alinhado exatamente ao perfil de tarefas que você vai executar no dia a dia:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <!-- Perfil 1: Jogos -->
+                    <div class="bg-gray-900 border-t-4 border-cyber-neonGreen rounded-2xl p-6 flex flex-col justify-between shadow-lg">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-cyber-neonGreen/15 text-cyber-neonGreen flex items-center justify-center text-2xl mb-4">
+                                🎮
+                            </div>
+                            <h3 class="text-xl font-black text-white mb-2">Jogos (Gaming)</h3>
+                            <p class="text-sm font-bold text-cyber-neonGreen mb-3">
+                                6 núcleos de geração recente dão conta!
+                            </p>
+                            <p class="text-sm text-gray-300 leading-relaxed">
+                                Para jogar bem, você não precisa de um i9 ou Ryzen 9. Um <strong>Core i5</strong> ou <strong>Ryzen 5</strong> de geração recente (com bom cache) já extrai excelente desempenho. <strong>O resto do orçamento deve ir para a Placa de Vídeo (GPU)</strong>, que é quem realmente gera os gráficos e FPS.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-800 text-xs font-mono text-gray-400">
+                            Foco: Geração atual + Bom Cache + Placa de Vídeo
+                        </div>
+                    </div>
+
+                    <!-- Perfil 2: Edição e Programação -->
+                    <div class="bg-gray-900 border-t-4 border-cyber-neonAmber rounded-2xl p-6 flex flex-col justify-between shadow-lg">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-cyber-neonAmber/15 text-cyber-neonAmber flex items-center justify-center text-2xl mb-4">
+                                💻
+                            </div>
+                            <h3 class="text-xl font-black text-white mb-2">Edição & Programação</h3>
+                            <p class="text-sm font-bold text-cyber-neonAmber mb-3">
+                                Aí sim: mais núcleo = menos espera!
+                            </p>
+                            <p class="text-sm text-gray-300 leading-relaxed">
+                                Renderização de vídeos em 4K, compilação de códigos pesados, máquinas virtuais, Docker e modelagem 3D escalam diretamente com a quantidade de núcleos. Aqui vale investir em <strong>Core i7 / i9</strong> ou <strong>Ryzen 7 / 9</strong> (e sufixo <strong>H</strong> nos notebooks).
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-800 text-xs font-mono text-gray-400">
+                            Foco: Mais Núcleos P + Alta Potência (H / K)
+                        </div>
+                    </div>
+
+                    <!-- Perfil 3: Estudo e Escritório -->
+                    <div class="bg-gray-900 border-t-4 border-gray-200 rounded-2xl p-6 flex flex-col justify-between shadow-lg">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-white/10 text-white flex items-center justify-center text-2xl mb-4">
+                                📚
+                            </div>
+                            <h3 class="text-xl font-black text-white mb-2">Estudo & Escritório</h3>
+                            <p class="text-sm font-bold text-white mb-3">
+                                i3 ou Ryzen 3 atual sobra!
+                            </p>
+                            <p class="text-sm text-gray-300 leading-relaxed">
+                                Navegador com várias abas, Word, Excel, reuniões em vídeo e streaming rodam perfeitamente em um <strong>Core i3</strong> ou <strong>Ryzen 3</strong> atual. Em vez de gastar em processador caro, <strong>invista em Memória RAM (16GB) e SSD NVMe rápido</strong>.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-800 text-xs font-mono text-gray-400">
+                            Foco: SSD NVMe + 16GB RAM + Chip de entrada atual
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alerta Dinheiro Parado -->
+                <div class="bg-cyber-neonRed/15 border-2 border-cyber-neonRed rounded-2xl p-5 text-center">
+                    <p class="text-lg sm:text-xl font-black text-white uppercase tracking-wide">
+                        🚨 "i9 pra abrir planilha é dinheiro parado!"
+                    </p>
+                    <p class="text-sm text-gray-300 mt-1">
+                        Um processador topo de linha não abre o Excel ou o navegador mais rápido que um chip intermediário moderno — você só paga mais caro, esquenta mais o aparelho e gasta mais bateria.
+                    </p>
+                </div>
+
+                <!-- Navegação entre Passos -->
+                <div class="mt-8 pt-6 border-t border-gray-800 flex justify-between">
+                    <button onclick="switchTab('tab-passo4')" class="px-5 py-2.5 rounded-xl bg-gray-800 text-gray-300 font-bold text-sm hover:bg-gray-700 transition">
+                        ← Passo 4: Núcleos & Cache
+                    </button>
+                    <button onclick="switchTab('tab-simulador')" class="px-6 py-3 rounded-xl bg-cyber-neonBlue text-gray-950 font-bold text-sm hover:brightness-110 transition">
+                        Testar no Decodificador Interativo 🔍 →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 6: SIMULADOR DECODIFICADOR INTERATIVO & CHECKLIST -->
+        <section id="tab-simulador" class="tab-content">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Decodificador Interativo -->
+                <div class="lg:col-span-7 bg-cyber-card border border-gray-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                    <span class="inline-block px-3 py-1 rounded-lg bg-cyber-neonBlue/15 text-cyber-neonBlue font-bold text-xs uppercase tracking-wider mb-2">
+                        Ferramenta Prática
+                    </span>
+                    <h2 class="text-2xl font-black text-white mb-2">Decodificador de Processadores</h2>
+                    <p class="text-sm text-gray-400 mb-6">
+                        Digite o modelo de um processador que você viu em anúncio ou clique nos exemplos abaixo para ler o código completo:
+                    </p>
+
+                    <!-- Input e Botão -->
+                    <div class="flex flex-col sm:flex-row gap-3 mb-4">
+                        <input type="text" id="cpu-input" placeholder="Ex: i7-1355U, Ryzen 5 7520U, i5-12400F..." 
+                            class="flex-grow bg-gray-950 border border-gray-700 rounded-xl px-4 py-3 text-white font-mono text-sm focus:outline-none focus:border-cyber-neonBlue"
+                            onkeydown="if(event.key==='Enter') analyzeCPU()">
+                        <button onclick="analyzeCPU()" class="px-6 py-3 rounded-xl bg-cyber-neonBlue text-gray-950 font-black text-sm hover:brightness-110 transition shrink-0">
+                            Decodificar Chip
+                        </button>
+                    </div>
+
+                    <!-- Botões de Exemplos Rápidos -->
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-xs text-gray-500 self-center mr-1">Testar exemplos:</span>
+                        <button onclick="setExample('i7-7700')" class="px-2.5 py-1 rounded-lg bg-gray-900 hover:bg-gray-800 border border-gray-700 text-xs font-mono text-gray-300">i7-7700</button>
+                        <button onclick="setExample('i3-12100')" class="px-2.5 py-1 rounded-lg bg-gray-900 hover:bg-gray-800 border border-gray-700 text-xs font-mono text-gray-300">i3-12100</button>
+                        <button onclick="setExample('Ryzen 5 7520U')" class="px-2.5 py-1 rounded-lg bg-gray-900 hover:bg-gray-800 border border-gray-700 text-xs font-mono text-gray-300">Ryzen 5 7520U</button>
+                        <button onclick="setExample('i7-1355U')" class="px-2.5 py-1 rounded-lg bg-gray-900 hover:bg-gray-800 border border-gray-700 text-xs font-mono text-gray-300">i7-1355U</button>
+                        <button onclick="setExample('i5-13420H')" class="px-2.5 py-1 rounded-lg bg-gray-900 hover:bg-gray-800 border border-gray-700 text-xs font-mono text-gray-300">i5-13420H</button>
+                        <button onclick="setExample('Ryzen 7 7800X3D')" class="px-2.5 py-1 rounded-lg bg-gray-900 hover:bg-gray-800 border border-gray-700 text-xs font-mono text-gray-300">Ryzen 7 7800X3D</button>
+                        <button onclick="setExample('Core i7')" class="px-2.5 py-1 rounded-lg bg-cyber-neonRed/10 hover:bg-cyber-neonRed/20 border border-cyber-neonRed/40 text-xs font-mono text-cyber-neonRed">Anúncio "Core i7"</button>
+                    </div>
+
+                    <!-- Resultado da Análise -->
+                    <div id="decoder-result" class="bg-gray-950 border border-gray-800 rounded-2xl p-5 min-h-[210px] flex flex-col justify-center">
+                        <div class="text-center text-gray-500 text-sm">
+                            Selecione um exemplo acima ou digite o nome de um processador para ver a análise detalhada em 5 passos.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checklist Antes de Pagar -->
+                <div class="lg:col-span-5 bg-cyber-card border border-gray-800 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-lg bg-cyber-neonAmber/15 text-cyber-neonAmber font-bold text-xs uppercase tracking-wider mb-2">
+                            Antes de Pagar
+                        </span>
+                        <h2 class="text-2xl font-black text-white mb-2">Leia o Nome Inteiro!</h2>
+                        <p class="text-sm text-gray-400 mb-6">
+                            Marque os itens abaixo na ordem correta de importância antes de fechar qualquer compra:
+                        </p>
+
+                        <div class="space-y-3" id="checklist-items">
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-gray-900 border border-gray-800 cursor-pointer hover:border-cyber-neonGreen/50 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-emerald-400 rounded cursor-pointer" onchange="updateChecklistProgress()">
+                                <div>
+                                    <span class="font-bold text-white text-sm block">1. Conferi a GERAÇÃO</span>
+                                    <span class="text-xs text-gray-400">Sei o ano real da arquitetura (e chequei o 3º dígito nos Ryzen 7000).</span>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-gray-900 border border-gray-800 cursor-pointer hover:border-cyber-neonGreen/50 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-emerald-400 rounded cursor-pointer" onchange="updateChecklistProgress()">
+                                <div>
+                                    <span class="font-bold text-white text-sm block">2. Conferi a LETRA FINAL</span>
+                                    <span class="text-xs text-gray-400">Sei se é U (bateria), H (potência), F (sem vídeo), K (sem cooler) ou G.</span>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-gray-900 border border-gray-800 cursor-pointer hover:border-cyber-neonGreen/50 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-emerald-400 rounded cursor-pointer" onchange="updateChecklistProgress()">
+                                <div>
+                                    <span class="font-bold text-white text-sm block">3. Conferi NÚCLEOS E CACHE</span>
+                                    <span class="text-xs text-gray-400">Olhei na ficha quantos núcleos são P/E e o tamanho do Cache L3.</span>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-gray-900 border border-gray-800 cursor-pointer hover:border-cyber-neonGreen/50 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-emerald-400 rounded cursor-pointer" onchange="updateChecklistProgress()">
+                                <div>
+                                    <span class="font-bold text-white text-sm block">4. Olhei a FAMÍLIA só por último</span>
+                                    <span class="text-xs text-gray-400">Não me deixei enganar por "Core i7" sem o código completo.</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Progresso do Checklist -->
+                    <div class="mt-6 pt-4 border-t border-gray-800">
+                        <div class="flex justify-between text-xs font-bold mb-1.5">
+                            <span class="text-gray-400">Segurança na Compra:</span>
+                            <span id="checklist-status" class="text-cyber-neonAmber">0/4 verificados</span>
+                        </div>
+                        <div class="w-full bg-gray-900 rounded-full h-2.5 overflow-hidden">
+                            <div id="checklist-bar" class="bg-cyber-neonGreen h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </section>
 
     </main>
 
-    <footer class="bg-gray-900 text-gray-400 py-8 mt-12">
-        <div class="container mx-auto px-4 text-center">
-            <p>&copy; Halex System&reg</p>
-        </div>
+    <!-- Rodapé -->
+    <footer class="border-t border-gray-800/80 bg-gray-950/60 py-5 px-4 text-center text-xs text-gray-500">
+        Guia Interativo baseado no conteúdo educativo sobre arquitetura e nomenclatura de processadores Intel Core & AMD Ryzen (@fabiojaniolima).
     </footer>
 
+    <!-- Lógica Interativa -->
     <script>
-        // Banco de Dados de Perguntas (Total: 25 questões para garantir rotatividade > 40%)
-        const questionBank = [
-            {
-                q: "Qual o principal foco da linha de processadores Celeron?",
-                options: ["Alto desempenho em jogos", "Servidores corporativos", "Baixo custo e tarefas simples", "Inteligência Artificial"],
-                answer: 2
-            },
-            {
-                q: "Por que a Intel criou o Celeron nos anos 90?",
-                options: ["Para competir com a AMD em servidores", "Porque os processadores topo de linha eram muito caros", "Para uso exclusivo em notebooks gamers", "Para substituir o Pentium completamente"],
-                answer: 1
-            },
-            {
-                q: "Qual processador é considerado 'lendário' e sinônimo de PC nos anos 90?",
-                options: ["Core i3", "Xeon", "Pentium", "Atom"],
-                answer: 2
-            },
-            {
-                q: "Qual é o público-alvo principal do Core i3?",
-                options: ["Engenheiros de software", "Servidores de banco de dados", "Estudantes e uso diário equilibrado", "Jogadores profissionais"],
-                answer: 2
-            },
-            {
-                q: "O que é a NPU presente nos processadores Core Ultra?",
-                options: ["Unidade de Processamento Neural para IA", "Nova Placa de Unidade Gráfica", "Núcleo de Performance Ultra", "Não Processa Unidades"],
-                answer: 0
-            },
-            {
-                q: "Qual linha de processadores substituiu os antigos i3, i5 e i7 nos computadores mais recentes?",
-                options: ["Intel Gold", "Core Ultra", "Pentium Silver", "Xeon Scalable"],
-                answer: 1
-            },
-            {
-                q: "Qual a principal característica técnica da memória usada com processadores Xeon?",
-                options: ["RGB", "Alta frequência apenas", "ECC (Correção de Erros)", "Baixa latência para jogos"],
-                answer: 2
-            },
-            {
-                q: "Para quem é recomendado o processador Intel Core i9?",
-                options: ["Uso básico de escritório", "Entusiastas e desempenho extremo", "Servidores de baixo consumo", "Quiosques digitais"],
-                answer: 1
-            },
-            {
-                q: "Qual processador é projetado para rodar 24 horas por dia sem falhas?",
-                options: ["Core i9", "Celeron", "Xeon", "Core i5"],
-                answer: 2
-            },
-            {
-                q: "O Core i5 se tornou popular por oferecer:",
-                options: ["O menor preço do mercado", "Equilíbrio entre desempenho e preço", "O maior número de núcleos sempre", "Consumo zero de energia"],
-                answer: 1
-            },
-            {
-                q: "Em qual litografia são fabricados os processadores Core Ultra?",
-                options: ["14 nanômetros", "Intel 4 (7nm)", "22 nanômetros", "Intel 7 (10nm)"],
-                answer: 1
-            },
-            {
-                q: "Qual era o slogan publicitário famoso da Intel nos anos 90?",
-                options: ["Just Do It", "Intel Inside", "Think Different", "Connecting People"],
-                answer: 1
-            },
-            {
-                q: "O que significa que um processador é 'híbrido' no contexto do Core Ultra?",
-                options: ["Usa gasolina e eletricidade", "Combina núcleos de performance e eficiência", "Mistura AMD e Intel", "Funciona sem placa mãe"],
-                answer: 1
-            },
-            {
-                q: "O Celeron foi muitas vezes ridicularizado por entusiastas devido a:",
-                options: ["Seu alto preço", "Sua lentidão em tarefas pesadas", "Sua cor", "Seu tamanho físico"],
-                answer: 1
-            },
-            {
-                q: "Qual linha de processadores é ideal para edição de vídeos em alta resolução e engenharia?",
-                options: ["Pentium", "Core i3", "Core i7", "Celeron"],
-                answer: 2
-            },
-            {
-                q: "O Intel Xeon é recomendado para uso doméstico?",
-                options: ["Sim, é o melhor custo benefício", "Não, é caro e consome muita energia", "Sim, para rodar jogos leves", "Talvez, se for ganho em sorteio"],
-                answer: 1
-            },
-            {
-                q: "Quando a marca 'Core' (i3, i5, i7) foi lançada originalmente?",
-                options: ["1993", "2000", "2006", "2017"],
-                answer: 2
-            },
-            {
-                q: "O Core i9 foi a resposta da Intel para:",
-                options: ["A falta de chips no mercado", "Concorrência crescente e demanda por performance extrema", "Reduzir o aquecimento global", "Substituir o Celeron"],
-                answer: 1
-            },
-            {
-                q: "Qual processador foi a 'porta de entrada' da era digital para muitas famílias?",
-                options: ["Xeon Platinum", "Core i9", "Celeron", "Core Ultra"],
-                answer: 2
-            },
-            {
-                q: "Os gráficos integrados do Core Ultra pertencem a qual arquitetura?",
-                options: ["Intel HD Graphics", "Intel Arc", "Iris Xe Antigo", "Geforce"],
-                answer: 1
-            },
-            {
-                q: "Qual o papel do Pentium nos dias de hoje?",
-                options: ["Topo de linha", "Intermediário abaixo da linha Core", "Servidor", "IA Avançada"],
-                answer: 1
-            },
-            {
-                q: "O Core i5 é frequentemente associado a qual público na década de 2010?",
-                options: ["Cientistas da NASA", "Criadores de conteúdo e Gamers", "Apenas uso de Word", "Servidores em nuvem"],
-                answer: 1
-            },
-            {
-                q: "O que o Hyper Threading (mencionado no i5) faz?",
-                options: ["Esfria o processador", "Simula mais núcleos lógicos para multitarefa", "Aumenta o tamanho físico do chip", "Diminui o clock para economizar energia"],
-                answer: 1
-            },
-            {
-                q: "Qual destes NÃO é um foco do Intel Xeon?",
-                options: ["Confiabilidade", "Memória ECC", "Portabilidade e Bateria", "Operação contínua"],
-                answer: 2
-            },
-            {
-                q: "Onde o Celeron era comumente encontrado?",
-                options: ["Supercomputadores", "Desktops acessíveis de lojas populares", "Estações espaciais", "Servidores Google"],
-                answer: 1
-            }
-        ];
-
-        // Função para embaralhar array (Fisher-Yates)
-        function shuffleArray(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
-            }
-            return array;
-        }
-
-        // Estado do Quiz
-        let selectedQuestions = [];
-
-        // Inicialização
-        function initQuiz() {
-            // Embaralha o banco completo e pega 10
-            // Como é aleatório a cada load, garante a regra de 40% de mudança estatisticamente
-            const shuffledBank = shuffleArray([...questionBank]);
-            selectedQuestions = shuffledBank.slice(0, 10);
-            
-            const container = document.getElementById('questions-container');
-            container.innerHTML = '';
-
-            selectedQuestions.forEach((q, index) => {
-                const questionHTML = `
-                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 shadow-lg" data-question-index="${index}">
-                        <p class="text-lg font-semibold mb-4 text-blue-100">${index + 1}. ${q.q}</p>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            ${q.options.map((opt, optIndex) => `
-                                <div class="quiz-option bg-gray-800 border border-gray-600 p-3 rounded-lg hover:bg-gray-700 text-gray-300" 
-                                     onclick="selectOption(${index}, ${optIndex}, this)">
-                                    ${opt}
-                                </div>
-                            `).join('')}
-                        </div>
-                        <input type="hidden" name="q${index}" id="input-q${index}" value="">
-                    </div>
-                `;
-                container.innerHTML += questionHTML;
+        // Navegação entre abas
+        function switchTab(tabId) {
+            // Esconde todos os conteúdos
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
             });
-        }
 
-        // Seleção de Opção
-        window.selectOption = function(qIndex, optIndex, element) {
-            // Remove seleção anterior dessa pergunta
-            const parent = element.parentElement;
-            const options = parent.querySelectorAll('.quiz-option');
-            
-            // Verifica se o quiz já foi finalizado (se tiver classe disabled)
-            if(options[0].classList.contains('disabled')) return;
-
-            options.forEach(opt => opt.classList.remove('selected'));
-            
-            // Adiciona seleção
-            element.classList.add('selected');
-            document.getElementById(`input-q${qIndex}`).value = optIndex;
-        }
-
-        // Calcular Nota
-        document.getElementById('btn-calculate').addEventListener('click', function() {
-            const btn = this;
-            
-            // Desativa botão
-            btn.disabled = true;
-            btn.classList.add('opacity-50', 'cursor-not-allowed');
-            btn.innerText = 'Calculando...';
-
-            let score = 0;
-            const container = document.getElementById('questions-container');
-            const resultDisplay = document.getElementById('result-display');
-            const scoreText = document.getElementById('score-text');
-            const feedbackText = document.getElementById('feedback-text');
-
-            selectedQuestions.forEach((q, index) => {
-                const input = document.getElementById(`input-q${index}`);
-                const userChoice = parseInt(input.value);
-                const questionDiv = container.children[index];
-                const optionsDivs = questionDiv.querySelectorAll('.quiz-option');
-
-                // Lógica de Correção Visual
-                optionsDivs.forEach((optDiv, optIndex) => {
-                    optDiv.classList.add('disabled'); // Trava opções
-                    
-                    if (optIndex === q.answer) {
-                        optDiv.classList.add('correct'); // Marca a correta (Verde)
-                        // Adiciona ícone de check se quiser
-                        optDiv.innerHTML += ' <i class="fas fa-check float-right mt-1"></i>';
-                    } else if (optIndex === userChoice) {
-                        optDiv.classList.add('incorrect'); // Marca a errada escolhida (Vermelho)
-                        optDiv.innerHTML += ' <i class="fas fa-times float-right mt-1"></i>';
-                    }
-                });
-
-                if (userChoice === q.answer) {
-                    score++;
+            // Reseta estilo de todos os botões
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.tab === 'tab-simulador') {
+                    btn.className = 'tab-btn shrink-0 px-4 py-3 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 bg-gradient-to-r from-cyber-neonPurple/20 to-cyber-neonBlue/20 text-cyber-neonBlue hover:from-cyber-neonPurple/30 hover:to-cyber-neonBlue/30 border border-cyber-neonBlue/40';
+                } else {
+                    btn.className = 'tab-btn shrink-0 px-4 py-3 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 bg-gray-900 text-gray-300 hover:bg-gray-800 border border-gray-800';
                 }
             });
 
-            // Exibir Resultado
-            resultDisplay.classList.remove('hidden');
-            scoreText.innerText = `Sua Nota: ${score}/10`;
-            
-            if(score === 10) {
-                feedbackText.innerText = "Perfeito! Você é um expert em hardware Intel!";
-                scoreText.classList.add('text-green-400');
-            } else if (score >= 7) {
-                feedbackText.innerText = "Muito bom! Você conhece bem os processadores.";
-                scoreText.classList.add('text-blue-400');
-            } else {
-                feedbackText.innerText = "Continue estudando! Revise o conteúdo acima.";
-                scoreText.classList.add('text-yellow-400');
+            // Ativa a aba selecionada
+            const targetContent = document.getElementById(tabId);
+            if (targetContent) {
+                targetContent.classList.add('active');
             }
 
-            btn.innerText = 'Nota Calculada';
-        });
+            // Destaca o botão ativo
+            const activeBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+            if (activeBtn) {
+                activeBtn.className = 'tab-btn active shrink-0 px-4 py-3 rounded-xl font-bold text-sm transition-all duration-200 flex items-center gap-2 bg-cyber-neonGreen text-cyber-dark shadow-lg shadow-cyber-neonGreen/20';
+                activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+        }
 
-        // Carrega o quiz ao iniciar
-        initQuiz();
+        // Preenche exemplo no simulador
+        function setExample(value) {
+            document.getElementById('cpu-input').value = value;
+            analyzeCPU();
+        }
 
+        // Atualiza barra do checklist
+        function updateChecklistProgress() {
+            const checkboxes = document.querySelectorAll('#checklist-items input[type="checkbox"]');
+            const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const total = checkboxes.length;
+            const percent = (checked / total) * 100;
+
+            document.getElementById('checklist-bar').style.width = `${percent}%`;
+            const statusEl = document.getElementById('checklist-status');
+            
+            if (checked === total) {
+                statusEl.textContent = '4/4 • Compra Blindada! ✅';
+                statusEl.className = 'text-cyber-neonGreen font-black';
+            } else {
+                statusEl.textContent = `${checked}/${total} verificados`;
+                statusEl.className = 'text-cyber-neonAmber';
+            }
+        }
+
+        // Analisador inteligente de nomes de processadores
+        function analyzeCPU() {
+            const rawInput = document.getElementById('cpu-input').value.trim();
+            const resultBox = document.getElementById('decoder-result');
+
+            if (!rawInput) {
+                resultBox.innerHTML = `<div class="text-center text-cyber-neonAmber text-sm font-bold">Digite o nome de um processador acima para começar!</div>`;
+                return;
+            }
+
+            const input = rawInput.toLowerCase();
+
+            // Caso 1: Anúncio incompleto ("Core i7" sem número)
+            if (/^(intel\s*)?(core\s*)?i[3579]$/.test(input) || /^(amd\s*)?ryzen\s*[3579]$/.test(input)) {
+                resultBox.innerHTML = `
+                    <div class="border-l-4 border-cyber-neonRed pl-4 space-y-2">
+                        <div class="inline-block px-2 py-0.5 rounded bg-cyber-neonRed/20 text-cyber-neonRed text-xs font-black uppercase">🚨 ALERTA DE ARMADILHA</div>
+                        <h3 class="text-lg font-black text-white">Anúncio Incompleto ("${rawInput}")</h3>
+                        <p class="text-sm text-gray-300">
+                            Este anúncio mostra apenas a <strong>Família</strong> e esconde os números e letras após o traço! Você pode estar comprando um chip de 2014 ou 2017 achando que é novo.
+                        </p>
+                        <p class="text-xs font-bold text-cyber-neonAmber">
+                            Regra: Desconfie imediatamente e exija o modelo completo antes de comprar.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Extração de padrões
+            let brand = input.includes('ryzen') ? 'AMD Ryzen' : (input.includes('ultra') ? 'Intel Core Ultra' : 'Intel Core');
+            let familyMatch = input.match(/(?:i|ryzen\s*|ultra\s*)([3579])/i);
+            let family = familyMatch ? familyMatch[1] : 'Não identificada';
+
+            // Extração do código numérico e sufixo
+            let codeMatch = input.match(/(\d{3,5})([a-z0-9]*)$/i);
+            
+            if (!codeMatch) {
+                resultBox.innerHTML = `
+                    <div class="text-sm text-gray-300">
+                        Não consegui identificar o código numérico após a família em <strong>"${rawInput}"</strong>. Tente incluir o número completo (ex: <em>i5-12400F</em> ou <em>Ryzen 5 5600</em>).
+                    </div>
+                `;
+                return;
+            }
+
+            const digits = codeMatch[1];
+            const suffix = codeMatch[2].toUpperCase();
+            let genText = '';
+            let warningText = '';
+            let badgeColor = 'text-cyber-neonGreen';
+
+            // Lógica de Geração
+            if (brand === 'AMD Ryzen') {
+                const series = digits[0];
+                if (series === '7' && digits.length === 4) {
+                    const thirdDigit = digits[2];
+                    const archMap = {
+                        '1': 'Zen 1 (2017 - Muito Antigo!)',
+                        '2': 'Zen 2 (2019 - Arquitetura antiga disfarçada de série 7000!)',
+                        '3': 'Zen 3 / Zen 3+ (2020/2022 - Intermediário)',
+                        '4': 'Zen 4 (2023 - Arquitetura moderna)'
+                    };
+                    genText = `Série 7000 • 3º dígito "${thirdDigit}" ➔ ${archMap[thirdDigit] || 'Arquitetura Ryzen'}`;
+                    if (thirdDigit === '1' || thirdDigit === '2') {
+                        badgeColor = 'text-cyber-neonRed';
+                        warningText = '⚠️ Pegadinha da AMD Mobile! Apesar de começar com 7, o 3º número entrega que o núcleo é antigo.';
+                    }
+                } else {
+                    genText = `Série ${series}000 (${series}ª geração Ryzen)`;
+                    if (parseInt(series) <= 3) badgeColor = 'text-cyber-neonRed';
+                }
+            } else if (brand === 'Intel Core Ultra') {
+                genText = `Série ${digits[0]} (Arquitetura Core Ultra moderna com NPU para IA)`;
+            } else {
+                // Intel Core i3/i5/i7/i9
+                const genNum = digits.length === 5 ? parseInt(digits.substring(0, 2)) : parseInt(digits[0]);
+                genText = `${genNum}ª Geração Intel Core`;
+                if (genNum <= 9) {
+                    badgeColor = 'text-cyber-neonRed';
+                    warningText = `⚠️ Chip antigo (${genNum}ª geração). Um i3 ou i5 de 12ª/13ª geração supera este processador em velocidade.`;
+                } else if (genNum >= 12) {
+                    warningText = '✅ Arquitetura moderna (12ª geração ou superior, com núcleos híbridos P e E).';
+                }
+            }
+
+            // Lógica do Sufixo
+            const suffixDescriptions = {
+                'U': 'Notebook: Foco em economia de bateria (15W). Bom para tarefas leves, mas perde fôlego em tarefas pesadas para chips final H.',
+                'H': 'Notebook: Alto desempenho (45W). Excelente para jogos, edição de vídeo e programação pesada.',
+                'HX': 'Notebook: Desempenho extremo (55W+), nível de desktop portátil.',
+                'F': 'Desktop: Sem vídeo integrado. Exige placa de vídeo dedicada para dar imagem na tela.',
+                'KF': 'Desktop: Liberado para Overclock + Sem vídeo integrado + Vem sem cooler na caixa.',
+                'K': 'Desktop: Liberado para Overclock + Clocks mais altos + Vem sem cooler na caixa.',
+                'T': 'Desktop: Versão de baixo consumo energético, porém mais lenta.',
+                'G': 'Desktop (AMD): Possui gráfico integrado potente (dispensa placa de vídeo para uso comum e jogos leves).',
+                'X3D': 'Desktop (AMD): O Rei dos Jogos! Possui o triplo de memória Cache (3D V-Cache), maximizando o FPS.',
+                'X': 'Desktop (AMD): Versão com frequências mais altas de fábrica.'
+            };
+
+            let suffixExplanation = suffix 
+                ? (suffixDescriptions[suffix] || `Sufixo "${suffix}": Verifique o TDP e recursos específicos na ficha técnica.`)
+                : 'Sem letra final: Versão padrão (Desktop tradicional com vídeo integrado na Intel, ou sem vídeo integrado nos Ryzen comuns).';
+
+            resultBox.innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2">
+                        <span class="font-mono font-black text-lg text-white">${rawInput.toUpperCase()}</span>
+                        <span class="px-2.5 py-0.5 rounded bg-gray-800 text-xs font-bold text-cyber-neonBlue">${brand}</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="bg-gray-900 p-3 rounded-xl border border-gray-800">
+                            <span class="text-gray-400 block mb-0.5">1. Família (Nível na linha):</span>
+                            <strong class="text-white text-sm">Linha ${family}</strong>
+                        </div>
+                        <div class="bg-gray-900 p-3 rounded-xl border border-gray-800">
+                            <span class="text-gray-400 block mb-0.5">2. Geração / Idade:</span>
+                            <strong class="${badgeColor} text-sm">${genText}</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-900 p-3 rounded-xl border border-gray-800 text-xs">
+                        <span class="text-gray-400 block mb-0.5">3. Letra Final (${suffix || 'Nenhuma'}):</span>
+                        <p class="text-gray-200 leading-relaxed">${suffixExplanation}</p>
+                    </div>
+
+                    ${warningText ? `<div class="p-3 rounded-xl bg-gray-900/90 border border-gray-700 text-xs font-medium text-gray-200">${warningText}</div>` : ''}
+                </div>
+            `;
+        }
     </script>
 </body>
 </html>
